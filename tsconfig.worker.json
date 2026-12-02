@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "rootDir": ".",
+    "outDir": ".worker-dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "noEmit": false,
+    "sourceMap": true
+  },
+  "include": [
+    "worker/**/*.ts",
+    "lib/monitor-checker.ts",
+    "lib/monitor-crypto.ts",
+    "lib/monitor-lock.ts",
+    "lib/monitor-persistence.ts",
+    "lib/monitor-state.ts",
+    "lib/prisma.ts",
+    "lib/ssrf-policy.ts"
+  ],
+  "exclude": ["node_modules", ".next", ".worker-dist"]
+}

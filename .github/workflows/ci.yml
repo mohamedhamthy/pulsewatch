@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://pulsewatch:pulsewatch_ci@localhost:5432/pulsewatch?schema=public
+      AUTH_SECRET: ci-only-placeholder-secret-with-at-least-32-characters
+      MONITOR_HEADERS_KEY: ci-only-placeholder-key-with-at-least-32-characters
+      AUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_REALTIME_URL: /
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:validate
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run worker:build
+      - run: npm run realtime:build
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

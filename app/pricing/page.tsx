@@ -1,0 +1,4 @@
+import Link from "next/link";
+export default function PricingPage() {
+  return <main className="min-h-screen bg-[#090b0f] px-5 py-20 text-white"><div className="mx-auto max-w-5xl"><Link href="/" className="text-sm text-zinc-400">← PulseWatch</Link><h1 className="mt-10 text-5xl font-semibold tracking-tight">Simple pricing</h1><div className="mt-12 max-w-sm rounded-xl border border-white/10 bg-white/[0.03] p-6"><p className="text-sm text-zinc-400">Team</p><p className="mt-3 text-4xl font-semibold">$29<span className="text-base font-normal text-zinc-500"> / month</span></p><p className="mt-5 text-sm text-zinc-400">Unlimited team members · 100 monitors · 1-minute checks</p><Link href="/dashboard" className="mt-8 block rounded-lg bg-white px-4 py-3 text-center text-sm font-semibold text-black">Start free</Link></div></div></main>;
+}

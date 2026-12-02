@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "rootDir": ".",
+    "outDir": ".realtime-dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "noEmit": false,
+    "sourceMap": true
+  },
+  "include": [
+    "realtime/**/*.ts",
+    "lib/prisma.ts",
+    "lib/realtime-auth.ts",
+    "lib/realtime-audience.ts",
+    "lib/realtime-events.ts",
+    "lib/realtime-types.ts",
+    "lib/monitor-lock.ts"
+  ],
+  "exclude": ["node_modules", ".next", ".realtime-dist"]
+}

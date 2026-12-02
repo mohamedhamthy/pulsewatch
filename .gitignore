@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
 
 # next.js
 /.next/
@@ -19,6 +21,8 @@
 
 # production
 /build
+/.worker-dist
+/.realtime-dist
 
 # misc
 .DS_Store
